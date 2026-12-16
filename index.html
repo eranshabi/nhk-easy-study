@@ -9,13 +9,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper: oklch(97.2% .011 82);
-  --ink:   oklch(23% .016 60);
-  --ink-2: oklch(44% .02 62);
-  --ink-3: oklch(60% .02 65);
-  --rule:  oklch(88.5% .014 78);
-  --cover: oklch(90.5% .02 76);
-  --shu:   oklch(55% .165 33);
+  --paper: oklch(99.3% .002 95);
+  --ink:   oklch(24% .014 265);
+  --ink-2: oklch(45% .014 265);
+  --ink-3: oklch(61% .012 265);
+  --rule:  oklch(91.5% .006 265);
+  --cover: oklch(93.5% .008 265);
+  --shu:   oklch(56% .06 275);
+  --shu2:  var(--ink);
+  /* colour = grammatical role, used the same way everywhere */
+  --c-t: oklch(54% .14 250); --c-s: oklch(54% .13 158); --c-o: oklch(60% .15 55);
+  --c-x: oklch(52% .14 305); --c-q: oklch(57% .17 355); --c-v: oklch(57% .18 27);
   --jp: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --kana: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
   --en: "Newsreader", "Shippori Mincho B1", Georgia, serif;
@@ -23,13 +27,17 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper: oklch(19.5% .01 62); --ink: oklch(92% .014 82); --ink-2: oklch(74% .016 75);
-    --ink-3: oklch(58% .016 70); --rule: oklch(31% .012 65); --cover: oklch(29% .013 65); --shu: oklch(70% .14 38);
+    --paper: oklch(18.5% .008 265); --ink: oklch(93% .006 265); --ink-2: oklch(75% .01 265);
+    --ink-3: oklch(60% .01 265); --rule: oklch(30% .01 265); --cover: oklch(28% .012 265); --shu: oklch(72% .06 275);
+    --c-t: oklch(74% .12 250); --c-s: oklch(75% .12 158); --c-o: oklch(77% .13 60);
+    --c-x: oklch(74% .12 305); --c-q: oklch(75% .13 355); --c-v: oklch(72% .15 27);
   }
 }
 :root[data-theme="dark"]{
-  --paper: oklch(19.5% .01 62); --ink: oklch(92% .014 82); --ink-2: oklch(74% .016 75);
-  --ink-3: oklch(58% .016 70); --rule: oklch(31% .012 65); --cover: oklch(29% .013 65); --shu: oklch(70% .14 38);
+  --paper: oklch(18.5% .008 265); --ink: oklch(93% .006 265); --ink-2: oklch(75% .01 265);
+  --ink-3: oklch(60% .01 265); --rule: oklch(30% .01 265); --cover: oklch(28% .012 265); --shu: oklch(72% .06 275);
+  --c-t: oklch(74% .12 250); --c-s: oklch(75% .12 158); --c-o: oklch(77% .13 60);
+  --c-x: oklch(74% .12 305); --c-q: oklch(75% .13 355); --c-v: oklch(72% .15 27);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -49,7 +57,7 @@ a{color:inherit;text-decoration-color:var(--shu);text-underline-offset:.2em}
   background:none;border:0;padding:.4rem .55rem;cursor:pointer;border-radius:3px}
 .toggles button::before{content:"";width:.62rem;height:.62rem;border:1px solid currentColor;border-radius:1px;transition:background-color .15s,border-color .15s}
 .toggles button[aria-pressed="true"]{color:var(--ink)}
-.toggles button[aria-pressed="true"]::before{background:var(--shu);border-color:var(--shu)}
+.toggles button[aria-pressed="true"]::before{background:var(--shu2,var(--shu));border-color:var(--shu2,var(--shu))}
 .toggles button:hover{color:var(--ink)}
 
 /* ---------- masthead ---------- */
@@ -91,10 +99,23 @@ h3{margin:2.75rem 0 1.1rem;font:500 1rem var(--en);color:var(--ink-3);font-varia
 /* interlinear gloss */
 .gloss{display:flex;flex-wrap:wrap;gap:1.1rem 1.4rem;align-items:flex-start}
 .seg{display:grid}
-.seg b{font:500 1.12rem/1.6 var(--jp);padding-bottom:.3rem;border-bottom:1px solid var(--ink-3)}
-.seg i{padding-top:.3rem;font:italic 400 .85rem/1.3 var(--en);color:var(--ink-3)}
-.seg.v b{border-bottom:2px solid var(--shu)}
-.seg.v i{color:var(--shu)}
+.seg b{font:500 1.12rem/1.6 var(--jp);padding:.15rem .4rem .3rem;border-radius:3px 3px 0 0;
+  border-bottom:2px solid var(--c,var(--rule));background:color-mix(in oklch,var(--c,transparent) 8%,transparent)}
+.seg i{padding:.3rem .4rem 0;font:italic 400 .85rem/1.3 var(--en);color:var(--c,var(--ink-3))}
+.seg.t{--c:var(--c-t)} .seg.s{--c:var(--c-s)} .seg.o{--c:var(--c-o)}
+.seg.x{--c:var(--c-x)} .seg.q{--c:var(--c-q)} .seg.v{--c:var(--c-v)}
+
+/* particles in the sentence carry their role colour; main verb gets an underline */
+.pt,.ps,.po,.px,.pq{font-weight:700}
+.pt{color:var(--c-t)} .ps{color:var(--c-s)} .po{color:var(--c-o)} .px{color:var(--c-x)} .pq{color:var(--c-q)}
+.mv{text-decoration:underline 2px var(--c-v);text-underline-offset:.42em;text-decoration-skip-ink:none}
+.no-color :is(.pt,.ps,.po,.px,.pq){color:inherit;font-weight:inherit}
+.no-color .mv{text-decoration:none}
+.no-color .seg{--c:initial}
+
+.key{list-style:none;padding:0;margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;color:var(--ink-2);font-size:.97rem}
+.key li{display:flex;align-items:baseline;gap:.4rem}
+.key b,.key .mv{font:700 1.05rem var(--jp)}
 
 /* grammar */
 .gram{display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);gap:1rem 1.75rem;margin:2rem 0 0}
@@ -153,6 +174,7 @@ h3{margin:2.75rem 0 1.1rem;font:500 1rem var(--en);color:var(--ink-3);font-varia
       <button data-cls="no-furi" aria-pressed="true" aria-keyshortcuts="F" title="Furigana (F)">Furigana</button>
       <button data-cls="hide-romaji" aria-pressed="true" aria-keyshortcuts="R" title="Romaji (R)">Romaji</button>
       <button data-cls="hide-en" aria-pressed="true" aria-keyshortcuts="E" title="English (E)">English</button>
+      <button data-cls="no-color" aria-pressed="true" aria-keyshortcuts="C" title="Colours (C)">Colours</button>
     </div>
   </div>
 </div>
@@ -163,6 +185,14 @@ h3{margin:2.75rem 0 1.1rem;font:500 1rem var(--en);color:var(--ink-3);font-varia
   <div>
     <p class="src">Study notes · source: NHKやさしいことばニュース</p>
     <p class="meta">15 December 2026, 20:10 JST · <a href="https://news.web.nhk/news/easy/20261215de91753/20261215de91753.html">Original article</a></p>
+    <ul class="key" aria-label="Colour key">
+      <li><b class="pt" lang="ja">は</b>topic</li>
+      <li><b class="ps" lang="ja">が</b>subject</li>
+      <li><b class="po" lang="ja">を</b>object</li>
+      <li><b class="px" lang="ja">に・で</b>time, place, target, means</li>
+      <li><b class="pq" lang="ja">と「」</b>quote, reported content</li>
+      <li><span class="mv" lang="ja">言う</span>main verb</li>
+    </ul>
   </div>
 </header>
 
@@ -170,15 +200,15 @@ h3{margin:2.75rem 0 1.1rem;font:500 1rem var(--en);color:var(--ink-3);font-varia
 <section class="unit title" id="t" aria-label="Title">
   <div class="num" aria-hidden="true"><b lang="ja">題</b><span class="sc">title</span></div>
   <div>
-    <p class="jp" lang="ja">G20　トランプ<ruby>大統領<rt>だいとうりょう</rt></ruby>「<ruby>平和<rt>へいわ</rt></ruby>についてみんなで<ruby>話<rt>はな</rt></ruby>したい」</p>
+    <p class="jp" lang="ja">G20　トランプ<ruby>大統領<rt>だいとうりょう</rt></ruby><span class="pq">「</span><ruby>平和<rt>へいわ</rt></ruby><span class="px">について</span>みんな<span class="px">で</span><ruby>話<rt>はな</rt></ruby>したい<span class="pq">」</span></p>
     <p class="line romaji"><span class="t">G20 — Toranpu daitōryō "Heiwa ni tsuite minna de hanashitai"</span></p>
     <p class="line en"><span class="t">G20: President Trump says "I want us all to talk about peace"</span></p>
 
     <h3>Structure &amp; grammar</h3>
     <div class="gloss" lang="ja">
-      <span class="seg"><b>G20</b><i lang="en">topic</i></span>
-      <span class="seg"><b>トランプ大統領</b><i lang="en">speaker</i></span>
-      <span class="seg v"><b>「平和について みんなで 話したい」</b><i lang="en">quote (said is implied)</i></span>
+      <span class="seg t"><b>G20</b><i lang="en">topic</i></span>
+      <span class="seg s"><b>トランプ大統領</b><i lang="en">speaker (subject)</i></span>
+      <span class="seg q"><b>「平和について みんなで 話したい」</b><i lang="en">quote (said is implied)</i></span>
     </div>
     <dl class="gram">
       <dt>Topic　Speaker「…」</dt><dd>Headline shorthand. The verb 言った ("said") is left out, and a full-width space separates the topic from the rest.</dd>
@@ -206,16 +236,16 @@ h3{margin:2.75rem 0 1.1rem;font:500 1rem var(--en);color:var(--ink-3);font-varia
 <section class="unit" id="p1" aria-label="Paragraph 1">
   <div class="num" aria-hidden="true"><b lang="ja">一</b><span>¶1</span></div>
   <div>
-    <p class="jp" lang="ja"><ruby>世界<rt>せかい</rt></ruby>の20の<ruby>国<rt>くに</rt></ruby>などの<ruby>代表<rt>だいひょう</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まる<ruby>会議<rt>かいぎ</rt></ruby>「G20」が<ruby>14日<rt>じゅうよっか</rt></ruby>、アメリカで<ruby>始<rt>はじ</rt></ruby>まりました。</p>
+    <p class="jp" lang="ja"><ruby>世界<rt>せかい</rt></ruby>の20の<ruby>国<rt>くに</rt></ruby>などの<ruby>代表<rt>だいひょう</rt></ruby><span class="ps">が</span><ruby>集<rt>あつ</rt></ruby>まる<ruby>会議<rt>かいぎ</rt></ruby>「G20」<span class="ps">が</span><ruby>14日<rt>じゅうよっか</rt></ruby>、アメリカ<span class="px">で</span><span class="mv"><ruby>始<rt>はじ</rt></ruby>まりました</span>。</p>
     <p class="line romaji"><span class="t">Sekai no nijū no kuni nado no daihyō ga atsumaru kaigi "G20" ga jūyokka, Amerika de hajimarimashita.</span></p>
     <p class="line en"><span class="t">The G20, a meeting of representatives from 20 of the world's countries and others, began in the United States on the 14th.</span></p>
 
     <h3>Structure &amp; grammar</h3>
     <div class="gloss" lang="ja">
       <span class="seg"><b>世界の20の国などの代表が集まる</b><i lang="en">describes the next noun</i></span>
-      <span class="seg"><b>会議「G20」が</b><i lang="en">subject</i></span>
-      <span class="seg"><b>14日、</b><i lang="en">when</i></span>
-      <span class="seg"><b>アメリカで</b><i lang="en">where</i></span>
+      <span class="seg s"><b>会議「G20」が</b><i lang="en">subject</i></span>
+      <span class="seg x"><b>14日、</b><i lang="en">when</i></span>
+      <span class="seg x"><b>アメリカで</b><i lang="en">where</i></span>
       <span class="seg v"><b>始まりました。</b><i lang="en">began</i></span>
     </div>
     <dl class="gram">
@@ -249,15 +279,15 @@ h3{margin:2.75rem 0 1.1rem;font:500 1rem var(--en);color:var(--ink-3);font-varia
 <section class="unit" id="p2" aria-label="Paragraph 2">
   <div class="num" aria-hidden="true"><b lang="ja">二</b><span>¶2</span></div>
   <div>
-    <p class="jp" lang="ja">はじめに<ruby>議長<rt>ぎちょう</rt></ruby>のトランプ<ruby>大統領<rt>だいとうりょう</rt></ruby>が「<ruby>平和<rt>へいわ</rt></ruby>についてみんなで<ruby>話<rt>はな</rt></ruby>したい」と<ruby>言<rt>い</rt></ruby>いました。</p>
+    <p class="jp" lang="ja">はじめ<span class="px">に</span><ruby>議長<rt>ぎちょう</rt></ruby>のトランプ<ruby>大統領<rt>だいとうりょう</rt></ruby><span class="ps">が</span><span class="pq">「</span><ruby>平和<rt>へいわ</rt></ruby><span class="px">について</span>みんな<span class="px">で</span><ruby>話<rt>はな</rt></ruby>したい<span class="pq">」と</span><span class="mv"><ruby>言<rt>い</rt></ruby>いました</span>。</p>
     <p class="line romaji"><span class="t">Hajime ni gichō no Toranpu daitōryō ga "Heiwa ni tsuite minna de hanashitai" to iimashita.</span></p>
     <p class="line en"><span class="t">First, President Trump, who chairs the meeting, said, "I want us all to talk about peace."</span></p>
 
     <h3>Structure &amp; grammar</h3>
     <div class="gloss" lang="ja">
-      <span class="seg"><b>はじめに</b><i lang="en">when</i></span>
-      <span class="seg"><b>議長のトランプ大統領が</b><i lang="en">subject</i></span>
-      <span class="seg"><b>「平和についてみんなで話したい」と</b><i lang="en">quote</i></span>
+      <span class="seg x"><b>はじめに</b><i lang="en">when</i></span>
+      <span class="seg s"><b>議長のトランプ大統領が</b><i lang="en">subject</i></span>
+      <span class="seg q"><b>「平和についてみんなで話したい」と</b><i lang="en">quote</i></span>
       <span class="seg v"><b>言いました。</b><i lang="en">said</i></span>
     </div>
     <dl class="gram">
@@ -283,17 +313,17 @@ h3{margin:2.75rem 0 1.1rem;font:500 1rem var(--en);color:var(--ink-3);font-varia
 <section class="unit" id="p3" aria-label="Paragraph 3">
   <div class="num" aria-hidden="true"><b lang="ja">三</b><span>¶3</span></div>
   <div>
-    <p class="jp" lang="ja">そして、ロシアとウクライナの<ruby>戦<rt>たたか</rt></ruby>いは、<ruby>年<rt>とし</rt></ruby>の<ruby>終<rt>お</rt></ruby>わりやはじめのほかクリスマスの<ruby>頃<rt>ころ</rt></ruby>も、とめることになったと<ruby>言<rt>い</rt></ruby>いました。</p>
+    <p class="jp" lang="ja">そして、ロシアとウクライナの<ruby>戦<rt>たたか</rt></ruby>い<span class="pt">は</span>、<ruby>年<rt>とし</rt></ruby>の<ruby>終<rt>お</rt></ruby>わりやはじめのほかクリスマスの<ruby>頃<rt>ころ</rt></ruby><span class="px">も</span>、とめることになった<span class="pq">と</span><span class="mv"><ruby>言<rt>い</rt></ruby>いました</span>。</p>
     <p class="line romaji"><span class="t">Soshite, Roshia to Ukuraina no tatakai wa, toshi no owari ya hajime no hoka Kurisumasu no koro mo, tomeru koto ni natta to iimashita.</span></p>
     <p class="line en"><span class="t">He also said it had been decided that the fighting between Russia and Ukraine would stop over the end and start of the year, and around Christmas too.</span></p>
 
     <h3>Structure &amp; grammar</h3>
     <div class="gloss" lang="ja">
       <span class="seg"><b>そして、</b><i lang="en">connector</i></span>
-      <span class="seg"><b>ロシアとウクライナの戦いは、</b><i lang="en">topic</i></span>
-      <span class="seg"><b>年の終わりやはじめのほか クリスマスの頃も、</b><i lang="en">when</i></span>
-      <span class="seg"><b>とめることになった</b><i lang="en">what was reported</i></span>
-      <span class="seg v"><b>と言いました。</b><i lang="en">(Trump) said</i></span>
+      <span class="seg t"><b>ロシアとウクライナの戦いは、</b><i lang="en">topic</i></span>
+      <span class="seg x"><b>年の終わりやはじめのほか クリスマスの頃も、</b><i lang="en">when</i></span>
+      <span class="seg q"><b>とめることになったと</b><i lang="en">what was reported</i></span>
+      <span class="seg v"><b>言いました。</b><i lang="en">(Trump) said</i></span>
     </div>
     <dl class="gram">
       <dt>(Trump) は…</dt><dd>No subject is written. It's still Trump from ¶2, and Japanese drops subjects that are clear from context.</dd>
@@ -332,15 +362,15 @@ h3{margin:2.75rem 0 1.1rem;font:500 1rem var(--en);color:var(--ink-3);font-varia
 <section class="unit" id="p4" aria-label="Paragraph 4">
   <div class="num" aria-hidden="true"><b lang="ja">四</b><span>¶4</span></div>
   <div>
-    <p class="jp" lang="ja"><ruby>会議<rt>かいぎ</rt></ruby>には、ロシアのプーチン<ruby>大統領<rt>だいとうりょう</rt></ruby>もオンラインで<ruby>参加<rt>さんか</rt></ruby>しました。</p>
+    <p class="jp" lang="ja"><ruby>会議<rt>かいぎ</rt></ruby><span class="px">に</span><span class="pt">は</span>、ロシアのプーチン<ruby>大統領<rt>だいとうりょう</rt></ruby><span class="ps">も</span>オンライン<span class="px">で</span><span class="mv"><ruby>参加<rt>さんか</rt></ruby>しました</span>。</p>
     <p class="line romaji"><span class="t">Kaigi ni wa, Roshia no Pūchin daitōryō mo onrain de sanka shimashita.</span></p>
     <p class="line en"><span class="t">Russian President Putin also took part in the meeting online.</span></p>
 
     <h3>Structure &amp; grammar</h3>
     <div class="gloss" lang="ja">
-      <span class="seg"><b>会議には、</b><i lang="en">topic: in what</i></span>
-      <span class="seg"><b>ロシアのプーチン大統領も</b><i lang="en">subject, also</i></span>
-      <span class="seg"><b>オンラインで</b><i lang="en">how</i></span>
+      <span class="seg t"><b>会議には、</b><i lang="en">topic: in what</i></span>
+      <span class="seg s"><b>ロシアのプーチン大統領も</b><i lang="en">subject, also</i></span>
+      <span class="seg x"><b>オンラインで</b><i lang="en">how</i></span>
       <span class="seg v"><b>参加しました。</b><i lang="en">took part</i></span>
     </div>
     <dl class="gram">
@@ -367,16 +397,17 @@ h3{margin:2.75rem 0 1.1rem;font:500 1rem var(--en);color:var(--ink-3);font-varia
 <section class="unit" id="p5" aria-label="Paragraph 5">
   <div class="num" aria-hidden="true"><b lang="ja">五</b><span>¶5</span></div>
   <div>
-    <p class="jp" lang="ja">イタリアやイギリスの<ruby>首相<rt>しゅしょう</rt></ruby>などが、ロシアに<ruby>戦<rt>たたか</rt></ruby>いをやめるように<ruby>意見<rt>いけん</rt></ruby>を<ruby>言<rt>い</rt></ruby>いました。</p>
+    <p class="jp" lang="ja">イタリアやイギリスの<ruby>首相<rt>しゅしょう</rt></ruby>など<span class="ps">が</span>、ロシア<span class="px">に</span><ruby>戦<rt>たたか</rt></ruby>い<span class="po">を</span>やめる<span class="pq">ように</span><ruby>意見<rt>いけん</rt></ruby><span class="po">を</span><span class="mv"><ruby>言<rt>い</rt></ruby>いました</span>。</p>
     <p class="line romaji"><span class="t">Itaria ya Igirisu no shushō nado ga, Roshia ni tatakai o yameru yō ni iken o iimashita.</span></p>
     <p class="line en"><span class="t">The prime ministers of Italy and Britain, among others, told Russia it should stop fighting.</span></p>
 
     <h3>Structure &amp; grammar</h3>
     <div class="gloss" lang="ja">
-      <span class="seg"><b>イタリアやイギリスの首相などが、</b><i lang="en">subject</i></span>
-      <span class="seg"><b>ロシアに</b><i lang="en">to whom</i></span>
-      <span class="seg"><b>戦いをやめるように</b><i lang="en">what they urged</i></span>
-      <span class="seg v"><b>意見を言いました。</b><i lang="en">voiced their view</i></span>
+      <span class="seg s"><b>イタリアやイギリスの首相などが、</b><i lang="en">subject</i></span>
+      <span class="seg x"><b>ロシアに</b><i lang="en">to whom</i></span>
+      <span class="seg q"><b>戦いをやめるように</b><i lang="en">what they urged</i></span>
+      <span class="seg o"><b>意見を</b><i lang="en">object: an opinion</i></span>
+      <span class="seg v"><b>言いました。</b><i lang="en">said (urged)</i></span>
     </div>
     <dl class="gram">
       <dt>AやBの〜など</dt><dd>"~ of A, B and others." や and など together signal that the list isn't complete.</dd>
@@ -406,18 +437,22 @@ h3{margin:2.75rem 0 1.1rem;font:500 1rem var(--en);color:var(--ink-3);font-varia
 <section class="unit" id="p6" aria-label="Paragraph 6">
   <div class="num" aria-hidden="true"><b lang="ja">六</b><span>¶6</span></div>
   <div>
-    <p class="jp" lang="ja">EUの<ruby>委員長<rt>いいんちょう</rt></ruby>は「この<ruby>戦争<rt>せんそう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めると<ruby>決<rt>き</rt></ruby>めたのは、プーチン<ruby>大統領<rt>だいとうりょう</rt></ruby>、あなたです。あなたはいつでも<ruby>戦争<rt>せんそう</rt></ruby>を<ruby>終<rt>お</rt></ruby>わりにすることができます」と<ruby>言<rt>い</rt></ruby>いました。</p>
+    <p class="jp" lang="ja">EUの<ruby>委員長<rt>いいんちょう</rt></ruby><span class="pt">は</span><span class="pq">「</span>この<ruby>戦争<rt>せんそう</rt></ruby><span class="po">を</span><ruby>始<rt>はじ</rt></ruby>める<span class="pq">と</span><ruby>決<rt>き</rt></ruby>めた<span class="pt">のは</span>、プーチン<ruby>大統領<rt>だいとうりょう</rt></ruby>、あなたです。あなた<span class="pt">は</span>いつでも<ruby>戦争<rt>せんそう</rt></ruby><span class="po">を</span><ruby>終<rt>お</rt></ruby>わり<span class="px">に</span>することができます<span class="pq">」と</span><span class="mv"><ruby>言<rt>い</rt></ruby>いました</span>。</p>
     <p class="line romaji"><span class="t">Ī-yū no iinchō wa "Kono sensō o hajimeru to kimeta no wa, Pūchin daitōryō, anata desu. Anata wa itsu demo sensō o owari ni suru koto ga dekimasu" to iimashita.</span></p>
     <p class="line en"><span class="t">The President of the European Commission said, "The one who decided to start this war, President Putin, is you. You can end this war at any time."</span></p>
 
     <h3>Structure &amp; grammar</h3>
     <div class="gloss" lang="ja">
-      <span class="seg"><b>EUの委員長は</b><i lang="en">speaker (topic)</i></span>
-      <span class="seg"><b>「この戦争を始めると決めたのは、</b><i lang="en">the one who decided…</i></span>
+      <span class="seg t"><b>EUの委員長は</b><i lang="en">speaker (topic)</i></span>
+      <span class="seg t"><b>「この戦争を始めると決めたのは、</b><i lang="en">the one who decided to start this war</i></span>
       <span class="seg"><b>プーチン大統領、</b><i lang="en">addressing him</i></span>
-      <span class="seg"><b>あなたです。</b><i lang="en">…is you</i></span>
-      <span class="seg"><b>あなたはいつでも戦争を終わりにすることができます」</b><i lang="en">second sentence</i></span>
-      <span class="seg v"><b>と言いました。</b><i lang="en">said</i></span>
+      <span class="seg v"><b>あなたです。</b><i lang="en">…is you</i></span>
+      <span class="seg t"><b>あなたは</b><i lang="en">you</i></span>
+      <span class="seg x"><b>いつでも</b><i lang="en">any time</i></span>
+      <span class="seg o"><b>戦争を</b><i lang="en">the war</i></span>
+      <span class="seg v"><b>終わりにすることができます」</b><i lang="en">can end</i></span>
+      <span class="seg q"><b>と</b><i lang="en">quote marker</i></span>
+      <span class="seg v"><b>言いました。</b><i lang="en">said</i></span>
     </div>
     <dl class="gram">
       <dt>[X]のは Y です</dt><dd>Cleft sentence: "The one who did X is Y." It puts all the weight on Y, as in "It is <em>you</em> who decided."</dd>
@@ -469,9 +504,10 @@ const flip = cls => set(cls, btn(cls).getAttribute('aria-pressed') !== 'true');
 document.querySelectorAll('.toggles button').forEach(b => b.addEventListener('click', () => flip(b.dataset.cls)));
 
 const keys = { f: 'no-furi', r: 'hide-romaji', e: 'hide-en' };
+const allKeys = { ...keys, c: 'no-color' };
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea')) return;
-  const cls = keys[e.key.toLowerCase()];
+  const cls = allKeys[e.key.toLowerCase()];
   if (cls) flip(cls);
 });
 
